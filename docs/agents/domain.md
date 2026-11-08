@@ -6,14 +6,14 @@ How the engineering skills should consume this repo’s domain documentation whe
 
 This repository uses a single domain context shared by the API, testkit, and provider subprojects.
 
-- `CONTEXT.md` at the repository root contains the domain glossary and model.
+- `GLOSSARY.md` at the repository root contains the domain glossary and model.
 - `docs/adr/` contains repository-wide architectural decisions.
 
 These files are created lazily when domain terms or decisions are resolved.
 
 ## Before exploring, read these
 
-- Read `CONTEXT.md` if it exists.
+- Read `GLOSSARY.md` if it exists.
 - Read ADRs under `docs/adr/` that touch the area about to be changed.
 - If either path does not exist, proceed silently. Do not flag its absence or suggest creating it upfront.
 
@@ -21,7 +21,7 @@ These files are created lazily when domain terms or decisions are resolved.
 
 ```text
 /
-├── CONTEXT.md
+├── GLOSSARY.md
 ├── docs/
 │   └── adr/
 ├── api/
@@ -31,7 +31,7 @@ These files are created lazily when domain terms or decisions are resolved.
 
 ## Use the glossary’s vocabulary
 
-When output names a domain concept—in an issue title, refactor proposal, hypothesis, or test name—use the term defined in `CONTEXT.md`. Do not drift to synonyms the glossary explicitly avoids.
+When output names a domain concept—in an issue title, refactor proposal, hypothesis, or test name—use the term defined in `GLOSSARY.md`. Do not drift to synonyms the glossary explicitly avoids.
 
 If a needed concept is absent, reconsider whether the term belongs to the project. If it exposes a real gap, note it for Skill(domain-modeling).
 
