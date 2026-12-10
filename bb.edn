@@ -1,6 +1,6 @@
 {:deps  {outskirtslabs/bb-tasks
          {:git/url "https://github.com/outskirtslabs/bb-tasks"
-          :git/sha "6ca7e6e76acf025bf724049416231b84ab987c40"}}
+          :git/sha "ccaabcfef1a90e27dc39a0d63d2d125920c455c1"}}
  :pods  {clj-kondo/clj-kondo {:version "2026.01.19"}}
  :paths ["scripts"]
  :tasks {:requires
@@ -10,6 +10,7 @@
           [clojure.pprint :refer [pprint print-table]]
           [clojure.string :as str]
           [ol.bb-tasks.deps-list :as deps-list]
+          [ol.bb-tasks.sbom :as sbom]
           [ol.bb-tasks.gen-docs :as gen-docs]
           [ol.bb-tasks.publish-clojars :as publish-clojars]
           [ol.protocol53.release :as release])
@@ -78,6 +79,10 @@
          deps
          {:doc  "Inspect dependencies: bb deps; bb deps flat; bb deps count; bb deps why DEPENDENCY"
           :task (apply deps-list/-main *command-line-args*)}
+
+         sbom
+         {:doc  "Generate CycloneDX SBOM (sbom.json): bb sbom --help"
+          :task (apply sbom/-main *command-line-args*)}
 
          gen-docs
          {:doc "Generate all Antora documentation"
